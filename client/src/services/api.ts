@@ -25,6 +25,8 @@ import {
   UpdateTreasurePayload,
   TreasureCategory,
   TreasureVerificationStatus,
+  GenerateTripPayload,
+  AIItineraryRecord,
 } from '../types';
 import { DESTINATIONS_DATA } from '../data/destinations';
 import { ACCOMMODATIONS_DATA } from '../data/accommodations';
@@ -1338,5 +1340,92 @@ export const apiService = {
       throw new Error(parseApiError(data, 'Failed to review treasure status'));
     }
     return data.data.treasure;
+  },
+
+  // ==========================================
+  // AI Travel Planner API Methods
+  // ==========================================
+
+  async generateTrip(payload: GenerateTripPayload): Promise<AIItineraryRecord> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to generate travel itinerary'));
+    }
+    return data.data.itinerary;
+  },
+
+  async chatModifyTrip(itineraryId: string, message: string): Promise<AIItineraryRecord> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/${itineraryId}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ message }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to modify itinerary'));
+    }
+    return data.data.itinerary;
+  },
+
+  async getMyItineraries(): Promise<AIItineraryRecord[]> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/my-itineraries`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to fetch itineraries'));
+    }
+    return data.data.itineraries;
+  },
+
+  async getItineraryById(
+    itineraryId: string
+  ): Promise<AIItineraryRecord & { enrichedStays?: AccommodationRecord[]; enrichedExperiences?: ExperienceRecord[] }> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/${itineraryId}`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to fetch itinerary details'));
+    }
+    return data.data.itinerary;
+  },
+
+  async updateItinerary(
+    itineraryId: string,
+    updates: { status?: 'draft' | 'saved' | 'archived'; tripTitle?: string }
+  ): Promise<AIItineraryRecord> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/${itineraryId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(updates),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to update itinerary'));
+    }
+    return data.data.itinerary;
+  },
+
+  async deleteItinerary(itineraryId: string): Promise<{ message: string }> {
+    const res = await fetch(`${API_BASE_URL}/ai/planner/${itineraryId}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error(parseApiError(data, 'Failed to delete itinerary'));
+    }
+    return { message: data?.message || 'Itinerary deleted successfully' };
   },
 };

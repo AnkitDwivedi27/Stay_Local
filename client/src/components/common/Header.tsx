@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Mountain, X, ShieldCheck, User, LogOut, Calendar, Home, UserCheck, Compass } from 'lucide-react';
+import { Menu, Mountain, X, ShieldCheck, User, LogOut, Calendar, Home, UserCheck, Compass, Sparkles } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 interface HeaderProps {
@@ -17,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenExplainer }) => {
     { to: '/destinations', label: 'Destinations' },
     { to: '/stays', label: 'Stays' },
     { to: '/experiences', label: 'Experiences' },
+    { to: '/planner', label: 'AI Planner', isSpecial: true },
     { to: '/about', label: 'About StayLocal' },
   ];
 
@@ -84,13 +85,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenExplainer }) => {
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all ${
+                  className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 ${
                     isActive
                       ? 'text-forest-900 bg-forest-50 font-semibold shadow-xs'
                       : 'text-charcoal-700 hover:text-forest-900 hover:bg-sand-100/80'
                   }`}
                 >
-                  {link.label}
+                  {link.isSpecial && (
+                    <Sparkles className="w-3.5 h-3.5 text-forest-600 animate-pulse" />
+                  )}
+                  <span>{link.label}</span>
+                  {link.isSpecial && (
+                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 bg-forest-100 text-forest-800 rounded-md">
+                      AI
+                    </span>
+                  )}
                 </NavLink>
               );
             })}
@@ -222,9 +231,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenExplainer }) => {
               key={link.to}
               to={link.to}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-xl text-base font-semibold text-charcoal-800 hover:bg-forest-50 hover:text-forest-900 transition-colors"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-base font-semibold text-charcoal-800 hover:bg-forest-50 hover:text-forest-900 transition-colors"
             >
-              {link.label}
+              <span className="flex items-center gap-2">
+                {link.isSpecial && <Sparkles className="w-4 h-4 text-forest-600" />}
+                {link.label}
+              </span>
+              {link.isSpecial && (
+                <span className="text-xs uppercase font-bold px-2 py-0.5 bg-forest-100 text-forest-800 rounded-md">
+                  AI
+                </span>
+              )}
             </Link>
           ))}
 

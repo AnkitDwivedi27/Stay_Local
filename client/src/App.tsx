@@ -10,6 +10,7 @@ import { StayDetailPage } from './pages/StayDetailPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { ExperienceDetailPage } from './pages/ExperienceDetailPage';
 import { AboutPage } from './pages/AboutPage';
+import { AIPlannerPage } from './pages/AIPlannerPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
           <Route path="stays/:id" element={<StayDetailPage />} />
           <Route path="experiences" element={<ExperiencesPage />} />
           <Route path="experiences/:id" element={<ExperienceDetailPage />} />
+          <Route path="planner" element={<AIPlannerPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />

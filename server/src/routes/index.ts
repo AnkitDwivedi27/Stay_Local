@@ -14,6 +14,7 @@ import { guideBookingRouter } from './guide-booking.route';
 import { adminGuideRouter } from './admin-guide.route';
 import { localTreasureRouter } from './local-treasure.route';
 import { adminTreasureRouter } from './admin-treasure.route';
+import { aiPlannerRouter } from './ai-planner.route';
 
 export const apiRouter = Router();
 
@@ -32,4 +33,5 @@ apiRouter.use(adminTreasureRouter);
 apiRouter.use(destinationsRouter);
 apiRouter.use(staysRouter);
 apiRouter.use(experiencesRouter);
+apiRouter.use(aiPlannerRouter);
 

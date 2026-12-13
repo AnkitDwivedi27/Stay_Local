@@ -14,3 +14,17 @@ export const authRateLimiter = rateLimit({
     },
   },
 });
+
+export const aiPlannerRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes window
+  max: env.NODE_ENV === 'test' ? 1000 : 40, // 40 trip generation/chat attempts per 15 min
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Too many travel planning requests from this IP. Please try again after 15 minutes.',
+    },
+  },
+});

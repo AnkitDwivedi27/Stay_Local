@@ -26,6 +26,11 @@ const envSchema = z.object({
       message: 'JWT_SECRET must be at least 16 characters long',
     }),
   JWT_EXPIRES_IN: z.string().default('7d'),
+  // AI Himalayan Travel Planner Provider Configuration
+  AI_PROVIDER: z.enum(['mock', 'openai', 'gemini', 'openrouter']).default('mock'),
+  AI_API_KEY: z.string().optional(),
+  AI_MODEL: z.string().default('gpt-4o-mini'),
+  AI_API_BASE_URL: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

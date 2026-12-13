@@ -7,4 +7,5 @@ export * from './guide-profile.model';
 export * from './guide-experience.model';
 export * from './guide-booking.model';
 export * from './local-treasure.model';
+export * from './ai-itinerary.model';
 

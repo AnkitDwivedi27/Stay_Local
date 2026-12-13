@@ -84,4 +84,5 @@ export * from './booking.validator';
 export * from './stay.validator';
 export * from './guide.validator';
 export * from './local-treasure.validator';
+export * from './ai-planner.validator';
 
